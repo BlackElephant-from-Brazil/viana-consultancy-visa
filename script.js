@@ -27,16 +27,19 @@ const fadeObs = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
 
 // ---- COUNTER ANIMATION ----
+// Counts up with an ease-out curve; the final number is already in the HTML, so without
+// JS (or with reduced motion) the page shows it as is.
 function animateCount(el) {
   const target = parseInt(el.dataset.target, 10);
-  const dur = 2000;
-  const step = target / (dur / 16);
-  let cur = 0;
-  const t = setInterval(() => {
-    cur = Math.min(cur + step, target);
-    el.textContent = Math.floor(cur);
-    if (cur >= target) clearInterval(t);
-  }, 16);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = target; return; }
+  const dur = 1600;
+  const t0 = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 const counterObs = new IntersectionObserver((entries) => {
@@ -48,8 +51,8 @@ const counterObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.3 });
 
-const statsSection = document.querySelector('.stats-section');
-if (statsSection) counterObs.observe(statsSection);
+// Page A counts each number as its own item comes into view.
+document.querySelectorAll('.xp-item').forEach(el => counterObs.observe(el));
 
 // ---- REVIEWS SLIDER ----
 // Newest first, as on Google Maps (sorted by Newest, read 2026-11-23; 4.8 from 66 reviews).

@@ -124,14 +124,22 @@
   <link rel="icon" href="https://visas.vianaconsultancy.com/wp-content/uploads/2025/04/Logo-8-1.png" sizes="192x192">
   <link rel="apple-touch-icon" href="https://visas.vianaconsultancy.com/wp-content/uploads/2025/04/Logo-8-1.png">
 
-  <!-- Google Fonts -->
-  <!-- Fonts are self-hosted (assets/fonts, latin subset, variable weights): no request to
-       Google Fonts blocks the first paint. -->
+  <!-- Fonts are self-hosted (assets/fonts): no request to a font CDN blocks the first paint.
+       Titles: Satoshi (Fontshare, free licence) with Instrument Serif italic accents (OFL);
+       numbers: Instrument Serif; body text: Figtree. -->
+  <link rel="preload" href="assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/CormorantGaramond-normal.woff2") format("woff2")}
-    @font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400 700;font-display:swap;src:url("assets/fonts/CormorantGaramond-italic.woff2") format("woff2")}
+    @font-face{font-family:"Satoshi";font-style:normal;font-weight:300 900;font-display:swap;src:url("assets/fonts/Satoshi-Variable.woff2") format("woff2")}
+    @font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/InstrumentSerif-normal.woff2") format("woff2")}
+    @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/InstrumentSerif-italic.woff2") format("woff2")}
     @font-face{font-family:"Figtree";font-style:normal;font-weight:300 800;font-display:swap;src:url("assets/fonts/Figtree-normal.woff2") format("woff2")}
   </style>
+  <!-- Scroll motion (a-motion.js) runs only with JS and without reduced motion; the class is
+       set here, before the first paint, so hidden reveal states never flash. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+  </script>
 
   <link rel="stylesheet" href="a.css">
 </head>
@@ -151,52 +159,90 @@
   <main id="main">
 
   <!-- ===== HERO ===== -->
-  <section id="home" class="hero-section">
-    <div class="container hero-grid">
-      <div class="hero-body">
-        <p class="hero-label">
-          <span class="hero-stars" aria-hidden="true">★★★★★</span>
-          <span>4.8 on Google · 66 reviews</span>
-        </p>
-        <h1 class="hero-title"><span>Move to Portugal.</span><br><em>Work Directly With a Licensed Immigration Lawyer.</em></h1>
+  <!-- The hero is pinned for one scroll track (.hero-track): the photo shrinks into a framed
+       box and fades to navy while the copy rises out, so it hands over to the dark session
+       section below without a seam (a-motion.js). Without JS motion it is a plain hero. -->
+  <div class="hero-track">
+    <section id="home" class="hero-section" data-tone="dark">
+      <div class="hero-frame">
+        <img class="hero-bg" src="assets/images/hero-couple-1600.webp"
+             srcset="assets/images/hero-couple-1100.webp 1100w, assets/images/hero-couple-1600.webp 1600w, assets/images/hero-couple-2400.webp 2400w"
+             sizes="(max-width: 760px) 1300px, 100vw"
+             alt="A smiling retired couple on a boardwalk by the sea" width="2400" height="1602" fetchpriority="high" decoding="async">
+        <span class="hero-shade" aria-hidden="true"></span>
+      </div>
+      <span class="hero-ink" aria-hidden="true"></span>
+      <div class="container hero-copy">
+        <h1 class="hero-title"><span>Moving to Portugal?</span> <em>Work directly with an immigration lawyer.</em></h1>
         <p class="hero-sub">
-          You are not hiring a relocation company that needs to find a lawyer for your case. <strong>You are hiring the lawyer directly.</strong>
+          Get legal advice from Patrícia Viana, a licensed lawyer in Portugal, on the D7 visa for retirement or the D8 digital nomad visa. You can speak with her directly without hiring a relocation agency.
         </p>
-        <a href="#book-now" class="btn-gold hero-cta">
-          Book a session
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-        </a>
       </div>
+    </section>
+  </div>
 
-      <div class="hero-portrait">
-        <picture class="hero-media">
-          <source media="(max-width: 768px)" srcset="assets/images/patricia-hero-sm.webp" width="600" height="900">
-          <img src="assets/images/patricia-hero.webp" alt="Patrícia Viana, immigration lawyer, in Lisbon" width="711" height="1066" fetchpriority="high" decoding="async">
-        </picture>
+  <!-- ===== SESSION ===== -->
+  <!-- The offer, read word by word as the page scrolls (the lit words follow the reader). -->
+  <section id="session" class="session-section" data-tone="dark" aria-labelledby="session-title">
+    <div class="container session-inner">
+      <h2 id="session-title" class="session-title reveal-lines">Relocation &amp; Residence Strategy Session</h2>
+      <p class="scrub">Meet Patrícia online for <b>45 minutes</b> for <b>€95</b>. She’ll <b>assess your visa options</b> and send you a <b>written summary</b>. If you hire us to help with your application, we’ll <b>credit the €95</b> towards your legal fees.</p>
+      <a href="#book-now" class="btn-gold session-cta">
+        Book your strategy session
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <!-- A paper disc grows out of a gold dot over the navy stage and uncovers the section. -->
+  <div class="xp-stage" data-tone="dark">
+    <span class="xp-dot" aria-hidden="true"></span>
+    <section class="xp-section" aria-labelledby="xp-title">
+      <div class="container">
+        <h2 id="xp-title" class="xp-title reveal-lines"><span>How much experience</span> <span class="serif-i">stands behind us?</span></h2>
+        <ul class="xp-grid">
+          <li class="xp-item fade-in">
+            <p class="xp-num"><span class="counter" data-target="200">200</span>+</p>
+            <p class="xp-label">Litigations</p>
+            <span class="xp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+          <li class="xp-item fade-in" style="--d:.08s">
+            <p class="xp-num"><span class="counter" data-target="500">500</span>+</p>
+            <p class="xp-label">Extrajudicial cases</p>
+            <span class="xp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+          <li class="xp-item fade-in" style="--d:.16s">
+            <p class="xp-num"><span class="counter" data-target="800">800</span>+</p>
+            <p class="xp-label">Happy clients</p>
+            <span class="xp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+          <li class="xp-item fade-in" style="--d:.24s">
+            <p class="xp-num"><span class="counter" data-target="4">4</span>+</p>
+            <p class="xp-label">Years of practice</p>
+            <span class="xp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+        </ul>
       </div>
+    </section>
+  </div>
 
-      <div class="lead-card hero-lead">
-        <h2 class="lead-title">Speak with a lawyer</h2>
-        <p class="lead-desc">Leave your details. We'll reply soon.</p>
-        <form class="lead-form" data-source="hero" data-form-id="visa_a_hero" novalidate>
-          <label class="sr-only" for="hero-name">Your name</label>
-          <input id="hero-name" class="form-input" type="text" name="name" placeholder="Your name" autocomplete="name" required>
-          <label class="sr-only" for="hero-email">Your email</label>
-          <input id="hero-email" class="form-input" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-          <label class="sr-only" for="hero-message">Your message</label>
-          <textarea id="hero-message" class="form-input lead-message" name="message" rows="4" maxlength="2000" placeholder="Tell us what you are looking for: which visa, when you plan to move, and who is coming with you" required></textarea>
-          <div class="lead-hp" aria-hidden="true">
-            <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-          </div>
-          <div class="lead-turnstile"></div>
-          <button type="submit" class="btn-gold btn-block lead-submit">
-            Talk to us
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </button>
-          <p class="lead-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="lead-or"><span>or</span></div>
-        <p class="lead-mail">Send us an email to <a class="lead-mail-link" href="mailto:enquiries@vianaconsultancy.com">enquiries@vianaconsultancy.com</a></p>
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-img-wrap fade-in">
+        <div class="photo-frame">
+          <img src="assets/images/patricia-hero.webp"
+               srcset="assets/images/patricia-hero-sm.webp 600w, assets/images/patricia-hero.webp 711w"
+               sizes="(max-width: 760px) min(88vw, 440px), min(42vw, 580px)"
+               alt="Patrícia Viana, immigration lawyer, in Lisbon" class="about-img" loading="lazy" decoding="async" width="711" height="1066">
+        </div>
+      </div>
+      <div class="about-text fade-in" style="--d:.15s">
+        <h2 class="section-title"><span class="gold">You don’t need an agency.</span><br>Work directly with the lawyer who’ll guide your move.</h2>
+        <div class="divider-left"></div>
+        <p>Your first call is with Patrícia Viana, a licensed immigration lawyer in Lisbon. You can ask her the questions that are holding up your move. Can you apply together if only one of you has a pension? What will you need to show if you plan to keep working remotely from Portugal? After the call, Patrícia sends you a written summary of your options and what to prepare next.</p>
+        <p>If you’d like us to handle your D7 or D8 application, you’ll see exactly what’s included before you decide. With full support, we prepare your bank paperwork and join your bank meeting, monitor consular appointments and guide you through the process to your first residence card.</p>
       </div>
     </div>
   </section>
@@ -234,61 +280,53 @@
     </div>
   </section>
 
-  <!-- ===== STATS ===== -->
-  <section class="stats-section">
-    <div class="container stats-grid">
-      <div class="stat-item fade-in">
-        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
-        </svg>
-        <div>
-          <div class="stat-num"><span class="counter" data-target="200">200</span>+</div>
-          <div class="stat-label">Litigations</div>
-        </div>
+  <!-- ===== BOOK NOW ===== -->
+  <section id="book-now" class="book-section">
+    <div class="container">
+      <div class="section-head fade-in">
+        <h2 class="section-title centered">Book A <span class="gold">Relocation Strategy Session</span></h2>
+        <p class="section-sub">A <strong class="hl">45-minute</strong> session with a licensed lawyer for <strong class="hl">€95</strong>, credited toward your full process, plus a written summary after the call.</p>
+        <div class="divider-center"></div>
       </div>
-      <div class="stat-item fade-in" style="--d:.12s">
-        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>
-        </svg>
-        <div>
-          <div class="stat-num"><span class="counter" data-target="500">500</span>+</div>
-          <div class="stat-label">Extrajudicial cases</div>
-        </div>
-      </div>
-      <div class="stat-item fade-in" style="--d:.24s">
-        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
-        </svg>
-        <div>
-          <div class="stat-num"><span class="counter" data-target="800">800</span>+</div>
-          <div class="stat-label">Happy Clients</div>
-        </div>
-      </div>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/enquiries-vianaconsultancy/relocation-strategy-session" style="min-width:320px;height:700px;"></div>
     </div>
   </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="about-section">
-    <div class="container about-grid">
-      <div class="about-img-wrap fade-in">
-        <div class="photo-frame">
-          <!-- Photograph by Anastasia Shuraeva, Pexels (8796062). -->
-          <img src="https://images.pexels.com/photos/8796062/pexels-photo-8796062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
-               srcset="https://images.pexels.com/photos/8796062/pexels-photo-8796062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=640 640w,
-                       https://images.pexels.com/photos/8796062/pexels-photo-8796062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
-               sizes="(max-width: 760px) min(88vw, 440px), min(42vw, 580px)"
-               alt="" class="about-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1200" height="1800"
-               onerror="this.onerror = null; this.removeAttribute('srcset'); this.src = 'assets/images/Group-6.webp';">
-        </div>
+  <!-- ===== PROCESS ===== -->
+  <section id="process" class="process-section">
+    <div class="container">
+      <div class="section-head fade-in">
+        <h2 class="section-title centered">How It Works:<br><span class="gold">3 Stage Process</span></h2>
+        <div class="divider-center"></div>
       </div>
-      <div class="about-text fade-in" style="--d:.15s">
-        <h2 class="section-title"><span class="gold">We're Not a Visa Agency</span><br>We're Immigration Lawyers</h2>
-        <div class="divider-left"></div>
-        <p>Most relocation companies outsource their legal work. We don't.</p>
-        <p>At <strong>Viana Consultancy</strong>, your process is personally handled by licensed Portuguese lawyers, without intermediaries.</p>
-        <p>We support clients applying for the <strong>D7 Visa</strong> (passive income) and <strong>D8 Visa</strong> (digital nomads), guiding each step from planning to arrival.</p>
-        <p>Over 800 clients have trusted us to build their path to Portugal with clarity, care, and confidence.</p>
-        <p>That's why even other relocation firms come to us. Why not start with the team they trust?</p>
+      <div class="process-grid">
+        <div class="process-card fade-in">
+          <div class="process-card-top">
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z"/>
+            </svg>
+            <h3 class="process-title">Step 1: Relocation Strategy Session</h3>
+          </div>
+          <p class="process-desc">We begin with a private session to assess your eligibility, answer key legal questions, and outline the best visa path based on your profile, D7 or D8.</p>
+        </div>
+        <div class="process-card fade-in" style="--d:.15s">
+          <div class="process-card-top">
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+            <h3 class="process-title">Step 2: Personalized Legal Plan &amp; Full Application</h3>
+          </div>
+          <p class="process-desc">We design a legal relocation plan tailored to your nationality, income, and goals. Then we handle every step: document preparation, certified translations, and submission.</p>
+        </div>
+        <div class="process-card fade-in" style="--d:.3s">
+          <div class="process-card-top">
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+            </svg>
+            <h3 class="process-title">Step 3: Legal Setup &amp; Relocation Support</h3>
+          </div>
+          <p class="process-desc">Before your visa application, we secure your Portuguese NIF, open a local bank account, and help you meet all pre-visa requirements, including suitable housing. Once your visa is approved, we continue supporting your integration: from tax guidance to residency registration.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -395,45 +433,6 @@
     </div>
   </section>
 
-  <!-- ===== PROCESS ===== -->
-  <section id="process" class="process-section">
-    <div class="container">
-      <div class="section-head fade-in">
-        <h2 class="section-title centered">How It Works:<br><span class="gold">3 Stage Process</span></h2>
-        <div class="divider-center"></div>
-      </div>
-      <div class="process-grid">
-        <div class="process-card fade-in">
-          <div class="process-card-top">
-            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z"/>
-            </svg>
-            <h3 class="process-title">Step 1: Relocation Strategy Session</h3>
-          </div>
-          <p class="process-desc">We begin with a private session to assess your eligibility, answer key legal questions, and outline the best visa path based on your profile, D7 or D8.</p>
-        </div>
-        <div class="process-card fade-in" style="--d:.15s">
-          <div class="process-card-top">
-            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-            </svg>
-            <h3 class="process-title">Step 2: Personalized Legal Plan &amp; Full Application</h3>
-          </div>
-          <p class="process-desc">We design a legal relocation plan tailored to your nationality, income, and goals. Then we handle every step: document preparation, certified translations, and submission.</p>
-        </div>
-        <div class="process-card fade-in" style="--d:.3s">
-          <div class="process-card-top">
-            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
-            </svg>
-            <h3 class="process-title">Step 3: Legal Setup &amp; Relocation Support</h3>
-          </div>
-          <p class="process-desc">Before your visa application, we secure your Portuguese NIF, open a local bank account, and help you meet all pre-visa requirements, including suitable housing. Once your visa is approved, we continue supporting your integration: from tax guidance to residency registration.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== FAQ ===== -->
   <section id="faq" class="faq-section">
     <div class="container">
@@ -462,18 +461,6 @@
     </div>
   </section>
 
-  <!-- ===== BOOK NOW ===== -->
-  <section id="book-now" class="book-section">
-    <div class="container">
-      <div class="section-head fade-in">
-        <h2 class="section-title centered">Book A <span class="gold">Relocation Strategy Session</span></h2>
-        <p class="section-sub">A <strong class="hl">45-minute</strong> session with a licensed lawyer for <strong class="hl">€95</strong>, credited toward your full process, plus a written summary after the call.</p>
-        <div class="divider-center"></div>
-      </div>
-      <div class="calendly-inline-widget" data-url="https://calendly.com/enquiries-vianaconsultancy/relocation-strategy-session" style="min-width:320px;height:700px;"></div>
-    </div>
-  </section>
-
   <!-- ===== DOWNLOAD ===== -->
   <section class="download-section">
     <div class="container">
@@ -497,7 +484,8 @@
   </section>
 
   <!-- ===== SERVICES ===== -->
-  <section id="services" class="services-section">
+  <!-- Hidden on request (2026-12-02): remove the hidden attribute to show it again. -->
+  <section id="services" class="services-section" hidden>
     <div class="container">
       <div class="section-head fade-in">
         <h2 class="section-title centered"><span class="gold">What We Can</span><br>Help You With</h2>
@@ -606,7 +594,7 @@
           <a href="#why-us" class="footer-link">Why us</a>
           <a href="#team" class="footer-link">Team</a>
           <a href="#process" class="footer-link">Process</a>
-          <a href="#services" class="footer-link">Services</a>
+          <a href="#services" class="footer-link" hidden>Services</a>
         </nav>
       </div>
       <div class="footer-col">
@@ -638,10 +626,6 @@
     </div>
   </footer>
 
-  <!-- ===== WHATSAPP (floating) ===== -->
-  <a class="wa-float" href="https://wa.me/351960174940?text=Hello%20Patr%C3%ADcia%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more%20about%20moving%20to%20Portugal%20with%20a%20D7%20or%20D8%20visa." target="_blank" rel="noopener noreferrer" aria-label="Message Patrícia on WhatsApp (opens in a new tab)">
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.8c-2.02 0-3.99-.54-5.72-1.57l-.41-.24-3.96 1.04 1.06-3.86-.27-.4A10.75 10.75 0 0 1 5.23 16c0-5.96 4.85-10.8 10.81-10.8 5.95 0 10.78 4.84 10.78 10.8 0 5.96-4.83 10.8-10.78 10.8Zm5.92-8.08c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.51-.16-.73.16-.22.32-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.6-1.91-1.8-2.23-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.7 0 1.58 1.16 3.12 1.32 3.33.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/></svg>
-  </a>
 
   <!-- Scripts -->
 
@@ -693,6 +677,7 @@
   </script>
 
   <script src="script.js"></script>
+  <script src="a-motion.js"></script>
   <!--
     Third parties that cost the most load only when they are needed (PageSpeed, 2026-11-16:
     Calendly alone brought 3.3 MB and 2 s of main-thread work, Turnstile another 3.5 MB):
