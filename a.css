@@ -183,7 +183,7 @@ button { color: inherit; }
   color: var(--paper);
 }
 
-html.js-motion .hero-track { block-size: calc(100vh + 55vh); block-size: calc(100svh + 55svh); }
+html.js-motion .hero-track { block-size: calc(100vh + 60vh); block-size: calc(100svh + 60svh); }
 html.js-motion .hero-section { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100svh; }
 
 .hero-frame { position: absolute; z-index: 0; inset: 0; overflow: hidden; will-change: clip-path; }
@@ -274,6 +274,22 @@ html.js-motion .hero-sub { animation: fade-up 800ms var(--ease-out) .3s both; }
 }
 
 .session-inner { display: flex; flex-direction: column; align-items: center; }
+
+/* With motion, the session section slides over the last 60svh of the pinned hero: its top
+   60svh are transparent, so the title rises while the photo is still shrinking and fading,
+   and no empty navy screen is left between the two. */
+html.js-motion .session-section {
+  position: relative;
+  z-index: 4;
+  display: block;
+  min-block-size: 0;
+  margin-block-start: -60vh;
+  margin-block-start: -60svh;
+  padding-block-start: 30vh;
+  padding-block-start: 30svh;
+  background: linear-gradient(to bottom, transparent 0, transparent 60vh, var(--navy-dark) 60vh);
+  background: linear-gradient(to bottom, transparent 0, transparent 60svh, var(--navy-dark) 60svh);
+}
 
 .session-title {
   margin-block-end: clamp(1.4rem, 2.6vw, 2.25rem);
