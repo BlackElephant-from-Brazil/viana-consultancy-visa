@@ -1,5 +1,5 @@
 // Page B. No libraries: one WebGL shader for the wall, a little scroll work, the enquiry form.
-import { startWall } from '/b/js/wall.js';
+import { startWall } from '/c/js/wall.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -197,7 +197,7 @@ form.addEventListener('submit', async (e) => {
     if (!form.dataset.leadSent) {
       form.dataset.leadSent = '1';
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'generate_lead', form_id: form.dataset.formId || 'visa_b_enquiry' });
+      window.dataLayer.push({ event: 'generate_lead', form_id: form.dataset.formId || 'visa_c_enquiry' });
     }
   } catch (err) {
     fail();

@@ -262,7 +262,7 @@ document.getElementById('downloadForm')?.addEventListener('submit', function(e) 
       const leave = () => {
         if (left) return;
         left = true;
-        window.location.href = 'thank-you/index.html';
+        window.location.href = '/thank-you/index.html';
       };
       trackEvent('ebook_download', { event_callback: leave, event_timeout: 1200 });
       setTimeout(leave, 1500);

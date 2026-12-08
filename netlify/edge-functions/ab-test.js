@@ -1,4 +1,6 @@
 // A/B test of the home page: page A (index.html) against page B (/b/), 50/50, same URL "/".
+// Since 2026-12-08 page B is a copy of page A with the reviews right after the stats; the
+// earlier page B lives on, staged and out of the test, at /c/.
 //
 // A first visit draws a variant and keeps it in the cookie "va_ab" for 30 days, so a visitor
 // always sees the same page. Variant B is an internal rewrite to /b/index.html: the address

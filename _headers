@@ -23,11 +23,11 @@
 
 # Fonts never change under the same name: cache them for a year. Images for a week, so a
 # replaced photo shows up within days (better: give a new photo a new file name).
-/b/fonts/*
+/c/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/b/img/*
+/c/img/*
   Cache-Control: public, max-age=604800
 /assets/images/*
   Cache-Control: public, max-age=604800
